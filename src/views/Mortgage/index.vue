@@ -15,193 +15,205 @@
       </div>
     </div>
 
-    <div class="content">
-      <!-- 贷款计算方式 -->
-      <div class="card">
-        <div class="card-title">贷款方式</div>
-        <div class="radio-group">
-          <div
-            v-for="(item, index) in loansType"
-            :key="index"
-            class="radio-item"
-            :class="{ active: loanIndex === index }"
-            @click="handleLoanTypeChange(index)"
-          >
-            <span class="radio-dot"></span>
-            <span>{{ item }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 金额输入 -->
-      <div class="card">
-        <div class="card-title">
-          {{ activeIndex === 0 ? totalTitle : activeIndex === 1 ? gjjTotalTitle : '商业贷款金额' }}
-        </div>
-        <!-- 按房屋面积单价计算时：直接显示面积和单价 -->
-        <div v-if="loanIndex === 2" class="input-row">
-          <div class="input-group half">
-            <input
-              type="number"
-              :value="houseArea"
-              @input="handleHouseAreaChange($event.target.value)"
-              placeholder="面积"
-            />
-            <span class="unit">㎡</span>
-          </div>
-          <div class="input-group half">
-            <input
-              type="number"
-              :value="persqmPrice"
-              @input="handlePersqmPriceChange($event.target.value)"
-              placeholder="单价"
-            />
-            <span class="unit">元/㎡</span>
-          </div>
-        </div>
-        <!-- 按房价总额或贷款总额计算时 -->
-        <div v-else class="input-group">
-          <input
-            type="number"
-            :value="commercialTotal"
-            @input="handleCommercialTotalChange($event.target.value)"
-            placeholder="请输入金额"
-          />
-          <span class="unit">万</span>
-        </div>
-        <!-- 按面积计算时显示总价预览 -->
-        <div v-if="loanIndex === 2" class="house-price-preview">
-          房价总额：{{ formatMoney(calculateHousePrice) }} 元
-        </div>
-      </div>
-
-      <!-- 公积金贷款（组合贷时显示） -->
-      <div v-if="activeIndex === 2" class="card">
-        <div class="card-title">公积金贷款金额</div>
-        <div class="input-group">
-          <input
-            type="number"
-            :value="gjjTotal"
-            @input="handleGjjTotalChange($event.target.value)"
-            placeholder="请输入金额"
-          />
-          <span class="unit">万</span>
-        </div>
-      </div>
-
-      <!-- 贷款成数（按房价计算时显示） -->
-      <div v-if="loanIndex !== 1" class="card">
-        <div class="card-title">贷款成数</div>
-        <select :value="percentIndex" @change="handlePercentChange($event.target.value)">
-          <option v-for="(item, index) in percentArrName" :key="index" :value="index">
-            {{ item }}
-          </option>
-        </select>
-      </div>
-
-      <!-- 利率设置 -->
-      <div class="card">
-        <!-- 商业贷款利率（商业贷和组合贷时显示） -->
-        <div v-if="activeIndex !== 1" class="rate-section">
-          <div class="card-title">
-            商业贷款利率
-            <span class="rate-time" v-if="rateStore.lprList.lprTimeStr">{{ rateStore.lprList.lprTimeStr }}</span>
-          </div>
-          <div class="input-group">
-            <input
-              type="number"
-              step="0.01"
-              :value="rates"
-              @input="handleRatesChange($event.target.value)"
-              placeholder="请输入利率"
-            />
-            <span class="unit">%</span>
-          </div>
-          <div class="rate-quick-select">
+    <div class="main-container">
+      <div class="content">
+        <!-- 贷款计算方式 -->
+        <div class="card">
+          <div class="card-title">贷款方式</div>
+          <div class="radio-group">
             <div
-              v-for="item in presetCommercialRates"
-              :key="item.rate"
-              class="rate-btn"
-              :class="{ active: rates === item.rate }"
-              @click="selectRate(item.rate)"
+              v-for="(item, index) in loansType"
+              :key="index"
+              class="radio-item"
+              :class="{ active: loanIndex === index }"
+              @click="handleLoanTypeChange(index)"
             >
-              {{ item.label }}
+              <span class="radio-dot"></span>
+              <span>{{ item }}</span>
             </div>
           </div>
         </div>
 
-        <!-- 公积金贷款利率（公积金贷和组合贷时显示） -->
-        <div v-if="activeIndex !== 0" class="rate-section">
+        <!-- 金额输入 -->
+        <div class="card">
           <div class="card-title">
-            公积金贷款利率
-            <span class="rate-time" v-if="rateStore.lprList.gjjTimeStr">{{ rateStore.lprList.gjjTimeStr }}</span>
+            {{ activeIndex === 0 ? totalTitle : activeIndex === 1 ? gjjTotalTitle : '商业贷款金额' }}
           </div>
+          <!-- 按房屋面积单价计算时：直接显示面积和单价 -->
+          <div v-if="loanIndex === 2" class="input-row">
+            <div class="input-group half">
+              <input
+                type="number"
+                :value="houseArea"
+                @input="handleHouseAreaChange($event.target.value)"
+                placeholder="面积"
+              />
+              <span class="unit">㎡</span>
+            </div>
+            <div class="input-group half">
+              <input
+                type="number"
+                :value="persqmPrice"
+                @input="handlePersqmPriceChange($event.target.value)"
+                placeholder="单价"
+              />
+              <span class="unit">元/㎡</span>
+            </div>
+          </div>
+          <!-- 按房价总额或贷款总额计算时 -->
+          <div v-else class="input-group">
+            <input
+              type="number"
+              :value="commercialTotal"
+              @input="handleCommercialTotalChange($event.target.value)"
+              placeholder="请输入金额"
+            />
+            <span class="unit">万</span>
+          </div>
+          <!-- 按面积计算时显示总价预览 -->
+          <div v-if="loanIndex === 2" class="house-price-preview">
+            房价总额：{{ formatMoney(calculateHousePrice) }} 元
+          </div>
+        </div>
+
+        <!-- 公积金贷款（组合贷时显示） -->
+        <div v-if="activeIndex === 2" class="card">
+          <div class="card-title">公积金贷款金额</div>
           <div class="input-group">
             <input
               type="number"
-              step="0.01"
-              :value="fundrates"
-              @input="handleFundratesChange($event.target.value)"
-              placeholder="请输入利率"
+              :value="gjjTotal"
+              @input="handleGjjTotalChange($event.target.value)"
+              placeholder="请输入金额"
             />
-            <span class="unit">%</span>
+            <span class="unit">万</span>
           </div>
-          <div class="rate-quick-select">
-            <div
-              v-for="item in presetFundRates"
-              :key="item.rate"
-              class="rate-btn"
-              :class="{ active: fundrates === item.rate }"
-              @click="selectFundRate(item.rate)"
-            >
-              {{ item.label }}
+        </div>
+
+        <!-- 贷款成数（按房价计算时显示） -->
+        <div v-if="loanIndex !== 1" class="card">
+          <div class="card-title">贷款成数</div>
+          <select :value="percentIndex" @change="handlePercentChange($event.target.value)">
+            <option v-for="(item, index) in percentArrName" :key="index" :value="index">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+
+        <!-- 利率设置 -->
+        <div class="card">
+          <!-- 商业贷款利率（商业贷和组合贷时显示） -->
+          <div v-if="activeIndex !== 1" class="rate-section">
+            <div class="card-title">
+              商业贷款利率
+              <span class="rate-time" v-if="rateStore.lprList.lprTimeStr">{{ rateStore.lprList.lprTimeStr }}</span>
+            </div>
+            <div class="input-group">
+              <input
+                type="number"
+                step="0.01"
+                :value="rates"
+                @input="handleRatesChange($event.target.value)"
+                placeholder="请输入利率"
+              />
+              <span class="unit">%</span>
+            </div>
+            <div class="rate-quick-select">
+              <div
+                v-for="item in presetCommercialRates"
+                :key="item.rate"
+                class="rate-btn"
+                :class="{ active: rates === item.rate }"
+                @click="selectRate(item.rate)"
+              >
+                {{ item.label }}
+              </div>
+            </div>
+          </div>
+
+          <!-- 公积金贷款利率（公积金贷和组合贷时显示） -->
+          <div v-if="activeIndex !== 0" class="rate-section">
+            <div class="card-title">
+              公积金贷款利率
+              <span class="rate-time" v-if="rateStore.lprList.gjjTimeStr">{{ rateStore.lprList.gjjTimeStr }}</span>
+            </div>
+            <div class="input-group">
+              <input
+                type="number"
+                step="0.01"
+                :value="fundrates"
+                @input="handleFundratesChange($event.target.value)"
+                placeholder="请输入利率"
+              />
+              <span class="unit">%</span>
+            </div>
+            <div class="rate-quick-select">
+              <div
+                v-for="item in presetFundRates"
+                :key="item.rate"
+                class="rate-btn"
+                :class="{ active: fundrates === item.rate }"
+                @click="selectFundRate(item.rate)"
+              >
+                {{ item.label }}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- 贷款年限 -->
-      <div class="card">
-        <div class="card-title">贷款年限</div>
-        <div class="year-quick">
-          <div
-            v-for="y in [10, 20, 30]"
-            :key="y"
-            class="year-btn"
-            :class="{ active: years === y }"
-            @click="setYears(y)"
-          >
-            {{ y }}年
+        <!-- 贷款年限 -->
+        <div class="card">
+          <div class="card-title">贷款年限</div>
+          <div class="year-quick">
+            <div
+              v-for="y in [10, 20, 30]"
+              :key="y"
+              class="year-btn"
+              :class="{ active: years === y }"
+              @click="setYears(y)"
+            >
+              {{ y }}年
+            </div>
+          </div>
+          <input
+            type="range"
+            min="1"
+            max="30"
+            :value="years"
+            @input="handleYearChange($event.target.value)"
+            class="year-slider"
+          />
+          <div class="year-display">{{ years }}年 ({{ years * 12 }}期)</div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="btn-group">
+          <button class="btn btn-secondary" @click="handleReset">清空</button>
+          <button class="btn btn-primary" @click="handleCalculate">开始计算</button>
+        </div>
+
+        <!-- 快捷功能 -->
+        <div class="quick-links">
+          <div class="link-item" @click="goToEarlyRepayment">
+            <span class="icon">🏦</span>
+            <span>提前还款计算</span>
+          </div>
+          <div class="link-item" @click="goToHouseTax">
+            <span class="icon">📊</span>
+            <span>房屋税费计算</span>
           </div>
         </div>
-        <input
-          type="range"
-          min="1"
-          max="30"
-          :value="years"
-          @input="handleYearChange($event.target.value)"
-          class="year-slider"
-        />
-        <div class="year-display">{{ years }}年 ({{ years * 12 }}期)</div>
       </div>
 
-      <!-- 操作按钮 -->
-      <div class="btn-group">
-        <button class="btn btn-secondary" @click="handleReset">清空</button>
-        <button class="btn btn-primary" @click="handleCalculate">开始计算</button>
+      <!-- 文章内容侧边栏 - PC端显示 -->
+      <div class="sidebar">
+        <ArticleContent />
       </div>
+    </div>
 
-      <!-- 快捷功能 -->
-      <div class="quick-links">
-        <div class="link-item" @click="goToEarlyRepayment">
-          <span class="icon">🏦</span>
-          <span>提前还款计算</span>
-        </div>
-        <div class="link-item" @click="goToHouseTax">
-          <span class="icon">📊</span>
-          <span>房屋税费计算</span>
-        </div>
-      </div>
+    <!-- 文章内容底部 - 移动端显示 -->
+    <div class="mobile-articles">
+      <ArticleContent />
     </div>
   </div>
 </template>
@@ -214,6 +226,7 @@ import { useRateStore } from '@/stores/rate'
 import { useCalculator } from '@/composables/useCalculator'
 import { useRateData } from '@/composables/useRateData'
 import { formatMoney } from '@/utils/format'
+import ArticleContent from '@/components/ArticleContent.vue'
 
 const router = useRouter()
 const mortgageStore = useMortgageStore()
@@ -386,6 +399,39 @@ const goToHouseTax = () => {
 .mortgage-page {
   min-height: 100vh;
   background-color: $bg-color;
+}
+
+.main-container {
+  display: flex;
+  gap: $spacing-lg;
+  padding: $spacing-md;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.content {
+  flex: 1;
+}
+
+.sidebar {
+  display: none;
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.mobile-articles {
+  padding: $spacing-md;
+  padding-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    display: block;
+  }
+  
+  .mobile-articles {
+    display: none;
+  }
 }
 
 .header {

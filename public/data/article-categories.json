@@ -1,0 +1,26 @@
+[
+  {
+    "key": "",
+    "name": "全部",
+    "sort": 0,
+    "status": 1
+  },
+  {
+    "key": "policy",
+    "name": "房贷政策",
+    "sort": 1,
+    "status": 1
+  },
+  {
+    "key": "guide",
+    "name": "购房攻略",
+    "sort": 2,
+    "status": 1
+  },
+  {
+    "key": "knowledge",
+    "name": "贷款知识",
+    "sort": 3,
+    "status": 1
+  }
+]
