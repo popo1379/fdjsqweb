@@ -2,15 +2,31 @@
   <div class="mortgage-page">
     <!-- 顶部导航/标签 -->
     <div class="header">
-      <div class="tabs">
-        <div
-          v-for="(tab, index) in tabs"
-          :key="index"
-          class="tab-item"
-          :class="{ active: activeIndex === index }"
-          @click="handleTabClick(index)"
-        >
-          {{ tab }}
+      <div class="header-content">
+        <div class="header-left">
+          <!-- Logo -->
+          <div class="logo">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="white"/>
+              <path d="M6 21V13C6 11.8954 6.89543 11 8 11H28C29.1046 11 30 11.8954 30 13V21" stroke="#1678FF" stroke-width="2" stroke-linecap="round"/>
+              <rect x="10" y="18" width="16" height="12" rx="1" fill="#1678FF"/>
+              <rect x="13" y="21" width="4" height="4" fill="white"/>
+              <path d="M18 13V8" stroke="#1678FF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- H1标题 -->
+          <h1 class="header-title">房贷计算器2026</h1>
+        </div>
+        <div class="tabs">
+          <div
+            v-for="(tab, index) in tabs"
+            :key="index"
+            class="tab-item"
+            :class="{ active: activeIndex === index }"
+            @click="handleTabClick(index)"
+          >
+            {{ tab }}
+          </div>
         </div>
       </div>
     </div>
@@ -215,6 +231,9 @@
 
     <!-- 文章内容底部 - 移动端显示 -->
     <div class="mobile-articles">
+      <div class="mobile-lpr">
+        <LPRWidget />
+      </div>
       <ArticleContent />
     </div>
   </div>
@@ -323,21 +342,9 @@ const presetFundRates = computed(() => {
 
 // 事件处理
 const handleTabClick = (index) => {
-  if (index >= 3) {
-    if (window.innerWidth < 768) {
-      if (index === 3) {
-        router.push('/early-repayment')
-      } else if (index === 4) {
-        router.push('/house-tax')
-      }
-    } else {
-      mortgageStore.setActiveIndex(index)
-    }
-  } else {
-    mortgageStore.setActiveIndex(index)
-    if (index === 2) {
-      mortgageStore.setLoanIndex(0)
-    }
+  mortgageStore.setActiveIndex(index)
+  if (index === 2) {
+    mortgageStore.setLoanIndex(0)
   }
 }
 
@@ -416,21 +423,27 @@ const handleCalculate = () => {
   padding: $spacing-md;
   max-width: 1400px;
   margin: 0 auto;
+  align-items: flex-start;
 }
 
 .content {
   flex: 1;
+  padding-top: 0;
 }
 
 .sidebar {
   display: none;
   width: 400px;
   flex-shrink: 0;
+  padding-top: 0;
 }
 
 .mobile-articles {
-  padding: $spacing-md;
-  padding-top: 0;
+  padding: 0 $spacing-md $spacing-md;
+}
+
+.mobile-lpr {
+  margin-bottom: $spacing-md;
 }
 
 @media (min-width: 1024px) {
@@ -441,6 +454,55 @@ const handleCalculate = () => {
   .mobile-articles {
     display: none;
   }
+  
+  .main-container {
+    padding: $spacing-md;
+  }
+  
+  .content,
+  .sidebar {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-md;
+  }
+  
+  .header-left {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .header-title {
+    font-size: $font-size-base;
+  }
+  
+  .tabs {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .tab-item {
+    font-size: $font-size-sm;
+    padding: $spacing-xs $spacing-sm;
+  }
+  
+  .main-container {
+    padding: $spacing-md;
+    padding-bottom: 0;
+  }
+  
+  .content {
+    padding-bottom: $spacing-md;
+  }
+  
+  .mobile-articles {
+    padding: 0 $spacing-md $spacing-md;
+  }
 }
 
 .header {
@@ -448,12 +510,41 @@ const handleCalculate = () => {
   padding: $spacing-md 0;
 }
 
-.tabs {
-  display: flex;
-  gap: $spacing-sm;
+.header-content {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-title {
+  font-size: $font-size-lg;
+  color: #fff;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tabs {
+  display: flex;
+  gap: $spacing-sm;
+  flex: 1;
+  justify-content: flex-end;
 }
 
 .tab-item {

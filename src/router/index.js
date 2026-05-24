@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { setSEOByPath } from '@/composables/useSEO'
 
 const routes = [
   {
@@ -36,6 +37,12 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes
+})
+
+// 导航守卫：设置页面 SEO 信息
+router.beforeEach((to, from, next) => {
+  setSEOByPath(to.path)
+  next()
 })
 
 export default router
