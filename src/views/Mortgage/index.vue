@@ -208,6 +208,7 @@
 
       <!-- 文章内容侧边栏 - PC端显示 -->
       <div class="sidebar">
+        <LPRWidget />
         <ArticleContent />
       </div>
     </div>
@@ -228,6 +229,7 @@ import { useCalculator } from '@/composables/useCalculator'
 import { useRateData } from '@/composables/useRateData'
 import { formatMoney } from '@/utils/format'
 import ArticleContent from '@/components/ArticleContent.vue'
+import LPRWidget from '@/components/LPRWidget.vue'
 import EarlyRepaymentForm from '@/components/EarlyRepaymentForm.vue'
 import HouseTaxForm from '@/components/HouseTaxForm.vue'
 
@@ -422,7 +424,7 @@ const handleCalculate = () => {
 
 .sidebar {
   display: none;
-  width: 360px;
+  width: 400px;
   flex-shrink: 0;
 }
 
@@ -443,12 +445,15 @@ const handleCalculate = () => {
 
 .header {
   background: linear-gradient(135deg, $primary-color 0%, #4096ff 100%);
-  padding: $spacing-md;
+  padding: $spacing-md 0;
 }
 
 .tabs {
   display: flex;
   gap: $spacing-sm;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
 }
 
 .tab-item {
